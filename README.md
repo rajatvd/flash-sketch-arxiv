@@ -12,13 +12,13 @@ It includes:
 
 ```bash
 # SSH (recommended if you have keys)
-git clone --recurse-submodules git@github.com:rajatvd/fast-sparse-sketching-kernels.git
+git clone --recurse-submodules git@github.com:rajatvd/flash-sketch-arxiv.git
 ```
 
 ```bash
 # HTTPS
-git clone --recurse-submodules https://github.com/rajatvd/fast-sparse-sketching-kernels.git
-cd fast-sparse-sketching-kernels
+git clone --recurse-submodules https://github.com/rajatvd/flash-sketch-arxiv.git
+cd flash-sketch-arxiv
 ```
 
 Setup the Python environment:
