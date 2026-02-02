@@ -50,6 +50,10 @@ setup:
 	$(UV) pip install --python .venv/bin/python setuptools packaging
 	$(UV) pip install --python .venv/bin/python --extra-index-url https://download.pytorch.org/whl/cu128 torch==2.9.0+cu128 torchvision==0.24.0+cu128
 	$(UV) pip install --python .venv/bin/python --extra-index-url https://download.pytorch.org/whl/cu128 --no-build-isolation -r requirements.txt
+	$(UV) pip install --python $(PYTHON) --no-build-isolation sjlt==0.1.7 fast_jl==0.1.3
+	$(UV) pip install --python $(PYTHON) --no-build-isolation -r external/GraSS/requirements.txt
+
+
 
 test.small:
 	$(PYTHON) -m pytest -m small
