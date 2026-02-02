@@ -11,7 +11,13 @@ It includes:
 ## Quickstart
 
 ```bash
-git clone git@github.com:rajatvd/fast-sparse-sketching-kernels.git
+# SSH (recommended if you have keys)
+git clone --recurse-submodules git@github.com:rajatvd/fast-sparse-sketching-kernels.git
+```
+
+```bash
+# HTTPS
+git clone --recurse-submodules https://github.com/rajatvd/fast-sparse-sketching-kernels.git
 cd fast-sparse-sketching-kernels
 ```
 
