@@ -11,11 +11,37 @@ It includes:
 ## Quickstart
 
 ```bash
-make setup
-make kernels.build
-make test.small
-make bench.camera-ready
+git clone git@github.com:rajatvd/fast-sparse-sketching-kernels.git
+cd fast-sparse-sketching-kernels
 ```
+
+Setup the Python environment:
+
+```bash
+make setup
+```
+
+Build all kernels:
+
+```bash
+make -j kernels.build
+```
+
+Run tests:
+
+```bash
+make test.small  # fast, small test suite
+make test.full   # exhaustive test suite
+```
+
+Run the camera-ready benchmark and generate figures:
+
+```bash
+make bench.camera-ready
+make fig.camera-ready
+```
+
+Figures are written to `file_storage/figures/` by default.
 
 ---
 
@@ -153,3 +179,4 @@ A single row in the table includes:
 - timing metrics
 - seed(s)
 - environment metadata (GPU name, dtype, etc.)
+
