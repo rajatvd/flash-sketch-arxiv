@@ -13,6 +13,7 @@ It includes:
 ```bash
 # SSH (recommended if you have keys)
 git clone --recurse-submodules git@github.com:rajatvd/flash-sketch-arxiv.git
+cd flash-sketch-arxiv
 ```
 
 ```bash
