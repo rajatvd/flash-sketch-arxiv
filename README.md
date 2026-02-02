@@ -50,11 +50,19 @@ make fig.camera-ready
 
 Figures are written to `file_storage/figures/` by default.
 
-To run the GraSS pipeline and generate its figure:
+To run the GraSS pipeline and generate its figures:
 
 ```bash
 make bench.grass.external
 make fig.grass.camera_ready
+```
+
+To run all the ablations in the Appendix and generate their figures:
+
+```bash
+make bench.ablation
+make fig.ablation.nolegend
+make fig.ablation.legend
 ```
 
 ---
@@ -78,7 +86,6 @@ make bench.camera-ready # camera-ready benchmarks (paper main)
 make bench.ablation     # ablation benchmarks (paper appendix)
 make fig.camera-ready   # regenerate paper-ready main figures
 make fig.ablation.nolegend # regenerate appendix figures (nolegend)
-make fig.ablation.legend   # regenerate appendix legends
 make fig.grass.camera_ready # regenerate GraSS camera-ready figure
 make fig.ablation.summary-table # regenerate randnla speedup table
 make test.small         # quick validation tests
