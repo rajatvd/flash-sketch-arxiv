@@ -4,7 +4,9 @@ ifneq (,$(wildcard .env))
   include .env
   export
 endif
-CUDA_HOME ?= /usr/local/cuda
+# Auto-detect CUDA from nvcc if CUDA_HOME is not set; fall back to /usr/local/cuda.
+NVCC_PATH := $(shell command -v nvcc 2>/dev/null)
+CUDA_HOME ?= $(if $(NVCC_PATH),$(patsubst %/bin/nvcc,%,$(NVCC_PATH)),/usr/local/cuda)
 CXX ?= g++
 NVCC := $(CUDA_HOME)/bin/nvcc
 CUDA_ARCH ?= 89
