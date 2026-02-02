@@ -50,6 +50,13 @@ make fig.camera-ready
 
 Figures are written to `file_storage/figures/` by default.
 
+To run the GraSS pipeline and generate its figure:
+
+```bash
+make bench.grass.external
+make fig.grass.camera_ready
+```
+
 ---
 
 ## Overview
@@ -186,4 +193,3 @@ A single row in the table includes:
 - timing metrics
 - seed(s)
 - environment metadata (GPU name, dtype, etc.)
-
