@@ -1,0 +1,28 @@
+# Core
+numpy
+polars
+pyarrow
+scipy
+requests
+
+# GPU / kernels
+torch==2.9.0+cu128
+torchvision==0.24.0+cu128
+nvidia-cutlass-dsl
+fast-hadamard-transform @ git+https://github.com/Dao-AILab/fast-hadamard-transform.git@f134af63deb2df17e1171a9ec1ea4a7d8604d5ca
+sjlt==0.1.7
+
+# Plotting
+matplotlib
+
+# Utilities
+tqdm
+setuptools
+transformers
+
+# Testing
+pytest
+
+# Repo tooling
+gitbud
+slack-results
