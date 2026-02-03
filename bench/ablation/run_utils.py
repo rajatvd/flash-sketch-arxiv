@@ -1,4 +1,5 @@
 from gitbud.gitbud import inject_repo_into_sys_path
+
 inject_repo_into_sys_path()
 
 from dataclasses import asdict
@@ -22,7 +23,13 @@ from bench.common.run_shared import (
 from config_utils import apply_env_overrides
 from io_utils import ensure_dir, write_json, write_parquet
 from logging_utils import get_logger
-from provenance import ensure_clean_repo, get_git_state, get_tree_hashes, make_run_id, run_dir
+from provenance import (
+    ensure_clean_repo,
+    get_git_state,
+    get_tree_hashes,
+    make_run_id,
+    run_dir,
+)
 from sketches.registry import get_sketch_fn
 from torch_utils import resolve_device
 
@@ -65,7 +72,8 @@ def run_ablation(config, logger_name):
         return [method for method in methods if getattr(method, "k", None) in allowed_k]
 
     total_iters = sum(
-        len(_filter_methods(config.methods, allowed_k)) for _, allowed_k in dataset_entries
+        len(_filter_methods(config.methods, allowed_k))
+        for _, allowed_k in dataset_entries
     ) * len(config.tasks)
     progress_every = max(1, int(config.progress_every)) if total_iters else 0
     iter_idx = 0
@@ -98,7 +106,7 @@ def run_ablation(config, logger_name):
                     "dtype": method_cfg.dtype,
                     "gpu_name": torch.cuda.get_device_name(0),
                 }
-                base_row.update(_method_config_metadata(method_cfg))
+                base_row.update(method_config_metadata(method_cfg))
 
                 try:
                     warmup_sketch(A, sketch_fn, method_cfg)
@@ -125,11 +133,13 @@ def run_ablation(config, logger_name):
                         raise ValueError(f"Unknown task: {task_cfg.task}")
 
                     if oom_skip_remaining:
-                        metrics = _oom_metrics(task_cfg)
+                        metrics = oom_metrics(task_cfg)
                         status = "oom"
                     else:
                         try:
-                            metrics = run_task(runner, A, b, sketch_fn, method_cfg, task_cfg)
+                            metrics = run_task(
+                                runner, A, b, sketch_fn, method_cfg, task_cfg
+                            )
                             status = metrics.get("status", "ok")
                         except torch.OutOfMemoryError:
                             logger.warning(
@@ -151,7 +161,9 @@ def run_ablation(config, logger_name):
                     rows.append(row)
                     iter_idx += 1
 
-                    if progress_every and (iter_idx % progress_every == 0 or iter_idx == total_iters):
+                    if progress_every and (
+                        iter_idx % progress_every == 0 or iter_idx == total_iters
+                    ):
                         elapsed = time.perf_counter() - start_time
                         rate = elapsed / max(iter_idx, 1)
                         eta = rate * max(total_iters - iter_idx, 0)
