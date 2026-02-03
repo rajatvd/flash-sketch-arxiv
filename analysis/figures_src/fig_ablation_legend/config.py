@@ -7,7 +7,7 @@ from dataclasses import replace
 from dataclasses import replace
 
 from analysis.figures_src.ablation.common import MetricSpec, build_config
-from bench.ablation.config_gram_big import CONFIG as BENCH_CONFIG
+from bench.ablation.config_gram import CONFIG as BENCH_CONFIG
 
 
 GRAM_FRO_REL_METRIC = MetricSpec(
