@@ -3,6 +3,8 @@
 This repo contains the **code and experiments** for the FlashSketch paper,
 **"FlashSketch: Sketch-Kernel Co-Design for Fast Sparse Sketching on GPUs."**
 
+[Arxiv paper link.](https://arxiv.org/abs/2602.06071)
+
 It includes:
 1) **FlashSketch kernels** and supporting CUDA extensions.
 2) **End-to-end RNLA benchmarks** used in the paper (camera-ready and ablations).
@@ -203,7 +205,7 @@ A single row in the table includes:
 
 # Citation
 
-If you use FlashSketch in your research, please cite our paper:
+If you use FlashSketch in your research, please cite the paper:
 
 
 ```
