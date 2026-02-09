@@ -200,3 +200,20 @@ A single row in the table includes:
 - timing metrics
 - seed(s)
 - environment metadata (GPU name, dtype, etc.)
+
+# Citation
+
+If you use FlashSketch in your research, please cite our paper:
+
+
+```
+@article{dwaraknath2026flashsketch,
+      title={FlashSketch: Sketch-Kernel Co-Design for Fast Sparse Sketching on GPUs}, 
+      author={Rajat Vadiraj Dwaraknath and Sungyoon Kim and Mert Pilanci},
+      year={2026},
+      eprint={2602.06071},
+      archivePrefix={arXiv},
+      primaryClass={cs.DC},
+      url={https://arxiv.org/abs/2602.06071}, 
+}
+```
